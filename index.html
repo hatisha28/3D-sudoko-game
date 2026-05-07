@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Sudoku Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Puzzle controls">
+        <div>
+          <p class="eyebrow">3D Sudoku Generator</p>
+          <h1>Sudoku Cube</h1>
+        </div>
+        <div class="controls">
+          <label class="select-wrap">
+            <span>Difficulty</span>
+            <select id="difficulty">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+              <option value="expert">Expert</option>
+            </select>
+          </label>
+          <button id="newGame" class="primary-btn" type="button">New puzzle</button>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="status-panel" aria-label="Puzzle status">
+          <div class="stat">
+            <span>Mistakes</span>
+            <strong id="mistakes">0</strong>
+          </div>
+          <div class="stat">
+            <span>Filled</span>
+            <strong id="filled">0/81</strong>
+          </div>
+          <div class="stat">
+            <span>Timer</span>
+            <strong id="timer">00:00</strong>
+          </div>
+          <div class="toggles">
+            <label><input id="notesMode" type="checkbox" /> Notes</label>
+            <label><input id="autoCheck" type="checkbox" checked /> Auto-check</label>
+          </div>
+          <div class="action-grid">
+            <button id="hint" type="button">Hint</button>
+            <button id="erase" type="button">Erase</button>
+            <button id="check" type="button">Check</button>
+            <button id="solve" type="button">Solve</button>
+          </div>
+        </aside>
+
+        <section class="board-stage" aria-label="Sudoku board">
+          <div class="board-wrap">
+            <div id="board" class="board" role="grid" aria-label="Sudoku puzzle"></div>
+          </div>
+        </section>
+
+        <aside class="keypad-panel" aria-label="Number keypad">
+          <div id="keypad" class="keypad"></div>
+          <p id="message" class="message" aria-live="polite">Select a cell to begin.</p>
+        </aside>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
